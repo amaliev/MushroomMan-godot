@@ -61,17 +61,21 @@ static func bin_data_to_json(text):
 		var author = lines[start+1].strip_edges()
 		var grid = []
 		start += 2
+		var row_length = -1
 		while start < len(lines) and lines[start].strip_edges() != "":
 			#print("new row:")
 			#print(start)
-			var row = lines[start].strip_edges()
-			#print(row)
+			var row = lines[start].strip_edges(false, true)
+			if level == 80:
+				print(row)
 			#print(len(row))
 			var json_row = []
 			var chindex = 0
 			while chindex < len(row):
 				var ch = row[chindex]
-				#print(ch, chindex)
+				#if level == 80:
+					#print(ch)
+					#print(chindex)
 				match ch:
 					" ":
 						json_row.push_back(C.Cell.Empty)
@@ -123,12 +127,21 @@ static func bin_data_to_json(text):
 								json_row.push_back(C.portal_cell_to_int(C.Cell.PortalBlue, dir))
 						chindex += 2
 				chindex += 1
+				#if level == 80:
+					#print(json_row[-1])
 			start += 1
+			row_length = max(row_length, len(json_row))
+			while len(json_row) < row_length:
+				json_row.push_back(C.Cell.Empty)
 			grid.push_back(json_row)
+			if level == 80:
+				print("row length:")
+				print(len(json_row))
 		json_map["%03d" % level] = {
 			"title": title,
 			"author": author,
 			"grid": grid,
+			#"random": "helloworld",
 		}
 		#print(json_map["%03d" % level])
 	return json_map

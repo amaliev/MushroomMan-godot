@@ -112,8 +112,10 @@ func solve():
 		print("NO SOLUTION!")
 		return
 
-	# TODO: 51: times out from start
+	# TODO: 51,78,80,83,84,86: times out
 	# TODO: 64: can't get the air by itself
+	# TODO: 80: goes off the screen
+	# TODO: Keep testing 87 onwards
 	for action in solution:
 		solve_grid = current_map.grid.duplicate(true)
 		var path = MapSolver.fill_action_path(solve_grid, action)

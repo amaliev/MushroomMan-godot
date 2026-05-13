@@ -17,10 +17,12 @@ static func solve_map_data(init_grid, start_items):
 	queue.push_back(init_state)
 	#print(init_state)
 	hash_dict[queue[0].hash_code()] = true
-	var search_lim = 100000
+	var search_lim = 500000
+	var update_freq = int(search_lim / 100)
+	# TODO: Consider double-search backward from exit
 	while not queue.is_empty() and win_actions == null and search_lim > 0:
 		search_lim -= 1
-		if search_lim % 1000 == 0:
+		if search_lim % update_freq == 0:
 			print(search_lim)
 		var cur = queue.pop_front()
 		#print(cur)
@@ -154,6 +156,8 @@ static func _flood_fill(state, origin):
 
 	state.items.add(item_delta)
 
+	# TODO: More efficient water traversal
+	# TODO: Skip deadend pickup users (against corner or wall)
 	for action_dest in action_dests:
 		for action in action_dests[action_dest]:
 			var cur = action[0]

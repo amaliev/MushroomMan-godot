@@ -15,7 +15,7 @@ func _init(g, p, i, s, d=false):
 	action_stack = s
 	door_found = d
 
-# TODO: Better way to ignore items?
+# TODO: Hash to grid, but map to items to choose "more items" states
 func hash_code():
 	return str(grid) + str(items)
 

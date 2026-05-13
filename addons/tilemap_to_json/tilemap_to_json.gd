@@ -56,10 +56,10 @@ func _sync_bin():
 		return
 	
 	var json = TilemapConverter.bin_data_to_json(file.get_as_text())
-	_write_json(json, true)
+	_write_json(json, false)
 
 func _write_json(data, temp=false):
-	var file = FileAccess.open(C.LEVEL_DATA_TEMP_FILE if temp else C.LEVEL_DATA_FILE, FileAccess.WRITE)
+	var file = FileAccess.open(C.LEVEL_DATA_FILE if temp else C.LEVEL_DATA_FILE, FileAccess.WRITE)
 	if file:
 		file.store_string(JSON.stringify(data, "\t"))
 		file.close()

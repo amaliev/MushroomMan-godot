@@ -10,7 +10,9 @@ func _on_continue_game_pressed() -> void:
 
 func _on_level_select_pressed() -> void:
 	$LevelSelectPanel.show()
-	$LevelSelectPanel/GridContainer/SpinBox.max_value = SaveManager.max_level_reached
+	# TODO: Revert after testing
+	#$LevelSelectPanel/GridContainer/SpinBox.max_value = SaveManager.max_level_reached
+	$LevelSelectPanel/GridContainer/SpinBox.max_value = 185
 
 # TODO: Add How to Play
 # TODO: Add Level Editor

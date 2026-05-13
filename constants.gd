@@ -2,6 +2,7 @@ class_name C
 
 const LEVEL_TILEMAP_DIR = "res://level_maps"
 const LEVEL_DATA_FILE = "res://level_map_data/base_levels.json"
+const LEVEL_DATA_BIN_FILE = "res://level_map_data/base_levels.bin"
 const LEVEL_TILEMAP_TEMPLATE_FILE = "res://level_map.tscn"
 
 enum Cell {Empty, Mush, Brick, Steel, Exit, ExitOpen, Key, Lock, Dollar, Guard,
