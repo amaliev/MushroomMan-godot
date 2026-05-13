@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://dv50m6v1j6805"]
+
+[ext_resource type="Script" uid="uid://bn4vp0qw8c1h1" path="res://scripts/scenes/level_map.gd" id="1_8lx0d"]
+[ext_resource type="Texture2D" uid="uid://326x57bwkkoh" path="res://tile_atlas.png" id="1_lbwit"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pq0ll"]
+texture = ExtResource("1_lbwit")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+3:1/0 = 0
+3:2/0 = 0
+3:3/0 = 0
+2:3/0 = 0
+1:3/0 = 0
+0:3/0 = 0
+0:2/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+1:2/0 = 0
+2:1/0 = 0
+2:2/0 = 0
+0:4/next_alternative_id = 9
+0:4/0 = 0
+0:4/1 = 1
+0:4/1/flip_v = true
+0:4/7 = 7
+0:4/7/transpose = true
+0:4/2 = 2
+0:4/3 = 3
+0:4/3/flip_h = true
+0:4/3/transpose = true
+1:4/next_alternative_id = 6
+1:4/0 = 0
+1:4/2 = 2
+1:4/1 = 1
+1:4/1/flip_v = true
+1:4/3 = 3
+1:4/3/flip_h = true
+1:4/3/transpose = true
+1:4/4 = 4
+1:4/4/transpose = true
+2:4/next_alternative_id = 5
+2:4/0 = 0
+2:4/1 = 1
+2:4/1/flip_v = true
+2:4/2 = 2
+2:4/3 = 3
+2:4/3/flip_h = true
+2:4/3/transpose = true
+2:4/4 = 4
+2:4/4/transpose = true
+3:4/next_alternative_id = 5
+3:4/0 = 0
+3:4/1 = 1
+3:4/1/flip_v = true
+3:4/2 = 2
+3:4/3 = 3
+3:4/3/flip_h = true
+3:4/3/transpose = true
+3:4/4 = 4
+3:4/4/transpose = true
+4:4/next_alternative_id = 5
+4:4/0 = 0
+4:4/1 = 1
+4:4/1/flip_v = true
+4:4/2 = 2
+4:4/3 = 3
+4:4/3/flip_h = true
+4:4/3/transpose = true
+4:4/4 = 4
+4:4/4/transpose = true
+4:2/0 = 0
+4:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_qfd7v"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_pq0ll")
+
+[node name="LevelMap" type="TileMapLayer" unique_id=727917755]
+tile_set = SubResource("TileSet_qfd7v")
+rendering_quadrant_size = 64
+physics_quadrant_size = 64
+script = ExtResource("1_8lx0d")

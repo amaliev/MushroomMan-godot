@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://sj0aanbf1a86"]
+
+[ext_resource type="Script" uid="uid://bagkmk37aneck" path="res://scripts/scenes/game_screen.gd" id="1_t5odh"]
+[ext_resource type="Texture2D" uid="uid://326x57bwkkoh" path="res://tile_atlas.png" id="2_xwjjp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwjjp"]
+atlas = ExtResource("2_xwjjp")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_norob"]
+atlas = ExtResource("2_xwjjp")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yla3h"]
+atlas = ExtResource("2_xwjjp")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7yda"]
+atlas = ExtResource("2_xwjjp")
+region = Rect2(0, 0, 64, 64)
+
+[node name="GameScreen" type="ColorRect" unique_id=1809187797]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t5odh")
+
+[node name="Menu" type="Button" parent="." unique_id=1546812261]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 35.0
+offset_right = 142.0
+offset_bottom = 153.0
+text = "Menu
+
+(Esc)"
+
+[node name="Title" type="RichTextLabel" parent="." unique_id=1726846279]
+layout_mode = 0
+offset_left = 211.0
+offset_top = 43.0
+offset_right = 1068.0
+offset_bottom = 104.0
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1050179119]
+layout_mode = 0
+offset_left = 247.0
+offset_top = 132.0
+offset_right = 1059.0
+offset_bottom = 224.0
+columns = 4
+
+[node name="Key" type="HSplitContainer" parent="GridContainer" unique_id=2002960233]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="GridContainer/Key" unique_id=254908106]
+layout_mode = 2
+texture = SubResource("AtlasTexture_xwjjp")
+
+[node name="KeyNum" type="RichTextLabel" parent="GridContainer/Key" unique_id=1403851126]
+layout_mode = 2
+
+[node name="Dollar" type="HSplitContainer" parent="GridContainer" unique_id=800504462]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="GridContainer/Dollar" unique_id=1776544436]
+layout_mode = 2
+texture = SubResource("AtlasTexture_norob")
+
+[node name="DollarNum" type="RichTextLabel" parent="GridContainer/Dollar" unique_id=836717206]
+layout_mode = 2
+
+[node name="Cement" type="HSplitContainer" parent="GridContainer" unique_id=300072012]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="GridContainer/Cement" unique_id=1451298379]
+layout_mode = 2
+texture = SubResource("AtlasTexture_yla3h")
+
+[node name="CementNum" type="RichTextLabel" parent="GridContainer/Cement" unique_id=1581131579]
+layout_mode = 2
+
+[node name="Air" type="HSplitContainer" parent="GridContainer" unique_id=1288185899]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="GridContainer/Air" unique_id=1472279613]
+layout_mode = 2
+texture = SubResource("AtlasTexture_j7yda")
+
+[node name="AirNum" type="RichTextLabel" parent="GridContainer/Air" unique_id=763959331]
+layout_mode = 2
+
+[node name="Restart" type="Button" parent="." unique_id=655024834]
+layout_mode = 0
+offset_left = 1123.0
+offset_top = 35.0
+offset_right = 1243.0
+offset_bottom = 142.0
+text = "Restart
+
+(Ctrl+R)"
+
+[node name="Solve" type="Button" parent="." unique_id=1102576455]
+layout_mode = 0
+offset_left = 1155.0
+offset_top = 174.0
+offset_right = 1205.0
+offset_bottom = 224.0
+scale = Vector2(1.5146339, 1.5234647)
+text = "Solve"
+
+[node name="MapHolder" type="CenterContainer" parent="." unique_id=1283379939]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 278.0
+offset_right = 1247.0
+offset_bottom = 1245.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="MapHolder" unique_id=608994986]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="MapHolder/SubViewportContainer" unique_id=514867078]
+transparent_bg = true
+handle_input_locally = false
+render_target_update_mode = 4
+
+[connection signal="pressed" from="Menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Solve" to="." method="_on_solve_pressed"]

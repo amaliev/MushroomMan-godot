@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://dofjets8najhm"]
+
+[ext_resource type="Script" uid="uid://djcibx1blvxe" path="res://scripts/scenes/menu_screen.gd" id="1_tuusc"]
+
+[node name="MenuScreen" type="ColorRect" unique_id=285655627]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tuusc")
+
+[node name="NewGame" type="Button" parent="." unique_id=2079995052]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.5
+offset_top = -15.5
+offset_right = 46.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "New Game"
+icon_alignment = 1
+
+[node name="ContinueGame" type="Button" parent="." unique_id=1956847766]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.0
+offset_top = 62.0
+offset_right = 66.0
+offset_bottom = 93.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Continue Game"
+
+[node name="LevelSelect" type="Button" parent="." unique_id=1822162821]
+layout_mode = 0
+offset_left = 591.0
+offset_top = 798.0
+offset_right = 690.0
+offset_bottom = 829.0
+text = "Level Select"
+
+[node name="LevelSelectPanel" type="PopupPanel" parent="." unique_id=853917513]
+oversampling_override = 1.0
+initial_position = 1
+
+[node name="GridContainer" type="GridContainer" parent="LevelSelectPanel" unique_id=1986789426]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 96.0
+offset_bottom = 96.0
+
+[node name="SpinBox" type="SpinBox" parent="LevelSelectPanel/GridContainer" unique_id=746293566]
+layout_mode = 2
+min_value = 1.0
+max_value = 1.0
+value = 1.0
+
+[node name="Enter" type="Button" parent="LevelSelectPanel/GridContainer" unique_id=530970614]
+layout_mode = 2
+text = "Enter"
+
+[connection signal="pressed" from="NewGame" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="ContinueGame" to="." method="_on_continue_game_pressed"]
+[connection signal="pressed" from="LevelSelect" to="." method="_on_level_select_pressed"]
+[connection signal="changed" from="LevelSelectPanel/GridContainer/SpinBox" to="." method="_on_spin_box_changed"]
+[connection signal="value_changed" from="LevelSelectPanel/GridContainer/SpinBox" to="." method="_on_spin_box_value_changed"]
+[connection signal="pressed" from="LevelSelectPanel/GridContainer/Enter" to="." method="_on_enter_pressed"]
